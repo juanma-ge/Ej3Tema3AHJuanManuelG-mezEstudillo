@@ -1,0 +1,33 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Ubicación en tiempo real</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div>
+    <ion-button expand="block" (click)="start()">Iniciar seguimiento</ion-button>
+    <ion-button expand="block" color="medium" (click)="stop()">Parar seguimiento</ion-button>
+    <ion-button expand="block" color="tertiary" (click)="once()">Obtener posición ahora</ion-button>
+  </div>
+
+  <ion-card *ngIf="position">
+    <ion-card-header>
+      <ion-card-title>Coordenadas</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <p>Latitud: {{ position?.latitude }}</p>
+      <p>Longitud: {{ position?.longitude }}</p>
+      <p>Precisión: {{ position?.accuracy ?? '—' }} metros</p>
+      <p>Timestamp: {{ formattedTimestamp }}</p>
+
+    </ion-card-content>
+  </ion-card>
+
+  <ion-text color="danger" *ngIf="error">
+    <p>Error: {{ error }}</p>
+  </ion-text>
+
+  <!-- Opcional: aquí puedes incrustar un mapa (Leaflet/Google Maps) usando position -->
+</ion-content>
+

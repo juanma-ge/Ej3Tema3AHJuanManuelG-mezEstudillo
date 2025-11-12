@@ -1,0 +1,7 @@
+{
+  "name": "Ej3_Tema3_AH_JuanManuelGómezEstudillo",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
